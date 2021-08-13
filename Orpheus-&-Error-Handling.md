@@ -11,5 +11,6 @@ By default, the default controller is `Orpheus\Controller\EmptyDefaultHttpContro
 
 When an error occurs, Orpheus has 2 jobs: to log it and render a proper message.<br>
 So fallback functions and DefaultController::processException method should do both, log it through `log_error()` and render a gentle message in production or render a full error report in development.
+Rendering an error should always be using a Controller, Orpheus should always try to find a Controller to process an exception but in case it could not, Orpheus has fallback solutions.
 
 UserExceptions are considered as error for user & non-fatal, so they are not logged. In classic HTTP HTML rendering, developer's code should catch UserException and process it to render an in-app error message.
